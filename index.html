@@ -1,0 +1,921 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Сотрудничество — Biolage Professional</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    /* Фирменная палитра Biolage — ботанический зелёный, светлая тема */
+    --green-900: #12362a;
+    --green-800: #1c4a38;
+    --green-700: #235943;
+    --green-600: #2e6e52;
+    --green-500: #3d8765;
+    --green-300: #8fbfa6;
+    --green-100: #dcebe2; /* fallback */
+    --green-tint: #eef4ef;
+    --green-tint-2: #e2ede6;
+    --cream: #f6f4ed;
+    --cream-2: #efece2;
+    --ink: #15201b;
+    --ink-soft: #4a5650;
+    --muted: #6c766f;
+    --line: #e4e8e3;
+    --frame: #e6e9e4;
+    --frame-line: #d2d8d1;
+    --white: #ffffff;
+    --gold: #b69256;
+
+    --container: 1440px;
+    --pad: 80px;
+    --radius-s: 10px;
+    --radius-m: 18px;
+    --radius-l: 28px;
+    --shadow-s: 0 4px 18px rgba(20,45,33,.06);
+    --shadow-m: 0 18px 50px rgba(20,45,33,.10);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: 'Manrope', -apple-system, 'Segoe UI', sans-serif;
+    color: var(--ink);
+    background: var(--white);
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+  }
+  img { display: block; max-width: 100%; }
+  a { color: inherit; text-decoration: none; }
+
+  /* Контент по центру в контейнере 1440px */
+  .container {
+    width: 100%;
+    max-width: var(--container);
+    margin: 0 auto;
+    padding-left: var(--pad);
+    padding-right: var(--pad);
+  }
+
+  /* Серый фрейм-плейсхолдер вместо изображения */
+  .frame {
+    position: relative;
+    background:
+      repeating-linear-gradient(135deg, rgba(0,0,0,0.012) 0 18px, rgba(0,0,0,0) 18px 36px),
+      var(--frame);
+    border: 1px solid var(--frame-line);
+    border-radius: var(--radius-m);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #9aa39c;
+    overflow: hidden;
+  }
+  .frame::after {
+    content: attr(data-label);
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: .04em;
+    text-transform: uppercase;
+    color: #9ba49d;
+    text-align: center;
+    padding: 0 16px;
+  }
+  .frame .ico {
+    position: absolute; top: 50%; left: 50%;
+    transform: translate(-50%, -28px);
+    width: 40px; height: 40px;
+    opacity: .55;
+  }
+  /* Реальное изображение поверх серой заглушки.
+     Если файл не найден — img скрывается и остаётся плейсхолдер. */
+  .frame > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: 2; }
+
+  .eyebrow {
+    display: inline-flex; align-items: center; gap: 8px;
+    font-size: 13px; font-weight: 700; letter-spacing: .12em;
+    text-transform: uppercase; color: var(--green-600);
+    margin-bottom: 18px;
+  }
+  .eyebrow::before {
+    content: ""; width: 26px; height: 2px; background: var(--green-500); border-radius: 2px;
+  }
+
+  h1, h2, h3 { font-weight: 800; letter-spacing: -0.02em; line-height: 1.08; color: var(--ink); }
+  h2.section-title { font-size: clamp(30px, 3.4vw, 46px); margin-bottom: 18px; }
+  .section-lead { font-size: 18px; color: var(--ink-soft); max-width: 620px; }
+
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+    font-family: inherit; font-size: 16px; font-weight: 700; cursor: pointer;
+    padding: 16px 30px; border-radius: 100px; border: 1.5px solid transparent;
+    transition: .2s ease; white-space: nowrap;
+  }
+  .btn-primary { background: var(--green-700); color: #fff; }
+  .btn-primary:hover { background: var(--green-800); transform: translateY(-2px); box-shadow: var(--shadow-m); }
+  .btn-ghost { background: transparent; color: var(--green-800); border-color: var(--green-300); }
+  .btn-ghost:hover { background: var(--green-tint); border-color: var(--green-500); }
+  .btn-light { background: #fff; color: var(--green-800); }
+  .btn-light:hover { transform: translateY(-2px); box-shadow: var(--shadow-m); }
+  .btn .arrow { font-size: 18px; line-height: 0; transition: transform .2s; }
+  .btn:hover .arrow { transform: translateX(4px); }
+
+  /* ============ HEADER ============ */
+  header {
+    position: sticky; top: 0; z-index: 50;
+    background: rgba(255,255,255,.86);
+    backdrop-filter: saturate(180%) blur(14px);
+    border-bottom: 1px solid var(--line);
+  }
+  .nav {
+    display: flex; align-items: center; justify-content: space-between;
+    height: 76px;
+  }
+  .logo { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 22px; letter-spacing: -.01em; }
+  .logo .leaf { width: 26px; height: 26px; color: var(--green-600); }
+  .logo small { display: block; font-size: 9px; font-weight: 600; letter-spacing: .28em; color: var(--muted); margin-top: -4px; }
+  .nav-links { display: flex; gap: 34px; }
+  .nav-links a { font-size: 15px; font-weight: 600; color: var(--ink-soft); transition: color .2s; }
+  .nav-links a:hover { color: var(--green-700); }
+  .nav-cta { display: flex; align-items: center; gap: 16px; }
+  .nav-phone { font-weight: 700; font-size: 15px; color: var(--ink); }
+  .burger { display: none; flex-direction: column; gap: 5px; background: none; border: 0; cursor: pointer; padding: 8px; }
+  .burger span { width: 24px; height: 2px; background: var(--ink); border-radius: 2px; }
+
+  /* ============ HERO ============ */
+  .hero { background: linear-gradient(180deg, var(--green-tint) 0%, #fff 100%); overflow: hidden; }
+  .hero-inner {
+    display: grid; grid-template-columns: 1.05fr 1fr; gap: 56px; align-items: center;
+    padding-top: 70px; padding-bottom: 70px;
+  }
+  .hero h1 { font-size: clamp(38px, 4.6vw, 64px); margin-bottom: 24px; }
+  .hero h1 .accent { color: var(--green-700); }
+  .hero p.lead { font-size: 20px; color: var(--ink-soft); max-width: 540px; margin-bottom: 34px; }
+  .hero-actions { display: flex; gap: 16px; flex-wrap: wrap; margin-bottom: 40px; }
+  .hero-trust { display: flex; gap: 38px; flex-wrap: wrap; }
+  .hero-trust .t-num { font-size: 30px; font-weight: 800; color: var(--green-700); letter-spacing: -.02em; }
+  .hero-trust .t-label { font-size: 14px; color: var(--muted); max-width: 150px; }
+  .hero-visual { position: relative; }
+  .hero-frame { aspect-ratio: 4 / 5; border-radius: var(--radius-l); }
+  .hero-badge {
+    position: absolute; left: -28px; bottom: 40px;
+    background: #fff; border-radius: var(--radius-m); box-shadow: var(--shadow-m);
+    padding: 18px 22px; display: flex; align-items: center; gap: 14px; max-width: 270px;
+  }
+  .hero-badge .bch { width: 46px; height: 46px; border-radius: 14px; background: var(--green-tint-2); display: flex; align-items: center; justify-content: center; color: var(--green-700); flex: 0 0 auto; }
+  .hero-badge b { display: block; font-size: 15px; }
+  .hero-badge span { font-size: 13px; color: var(--muted); }
+
+  /* ============ LOGOS / TRUST STRIP ============ */
+  .strip { border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); background: #fff; }
+  .strip-inner { display: flex; align-items: center; justify-content: space-between; gap: 24px; padding: 26px 0; flex-wrap: wrap; }
+  .strip-inner .strip-label { font-size: 14px; color: var(--muted); font-weight: 600; }
+  .strip-logos { display: flex; gap: 40px; flex-wrap: wrap; align-items: center; }
+  .strip-logos .lg { font-weight: 800; color: #b9c1ba; font-size: 19px; letter-spacing: .02em; }
+
+  /* ============ SECTION SHELL ============ */
+  section.block { padding: 96px 0; }
+  .section-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 30px; margin-bottom: 52px; flex-wrap: wrap; }
+  .section-head .left { max-width: 680px; }
+
+  /* ============ ABOUT / VALUE ============ */
+  .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; align-items: center; }
+  .about-frame { aspect-ratio: 5 / 4; border-radius: var(--radius-l); }
+  .value-list { display: grid; gap: 22px; margin-top: 8px; }
+  .value-item { display: flex; gap: 18px; }
+  .value-item .vi-ico { flex: 0 0 auto; width: 52px; height: 52px; border-radius: 16px; background: var(--green-tint); display: flex; align-items: center; justify-content: center; color: var(--green-700); }
+  .value-item h3 { font-size: 19px; margin-bottom: 6px; }
+  .value-item p { font-size: 15.5px; color: var(--ink-soft); }
+
+  /* ============ BENEFITS CARDS ============ */
+  .benefits { background: var(--cream); }
+  .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+  .card {
+    background: #fff; border: 1px solid var(--line); border-radius: var(--radius-m);
+    padding: 32px 30px; transition: .25s ease;
+  }
+  .card:hover { transform: translateY(-6px); box-shadow: var(--shadow-m); border-color: transparent; }
+  .card .c-ico { width: 56px; height: 56px; border-radius: 16px; background: var(--green-tint-2); display: flex; align-items: center; justify-content: center; color: var(--green-700); margin-bottom: 22px; }
+  .card h3 { font-size: 21px; margin-bottom: 12px; }
+  .card p { font-size: 15.5px; color: var(--ink-soft); }
+
+  /* ============ HAIR SPA FEATURE ============ */
+  .spa-grid { display: grid; grid-template-columns: 1fr 1.1fr; gap: 60px; align-items: center; }
+  .spa-frame { aspect-ratio: 1 / 1; border-radius: var(--radius-l); }
+  .spa-points { display: grid; gap: 16px; margin: 30px 0 36px; }
+  .spa-points li { list-style: none; display: flex; gap: 14px; align-items: flex-start; font-size: 16.5px; color: var(--ink-soft); }
+  .spa-points .chk { flex: 0 0 auto; width: 26px; height: 26px; border-radius: 50%; background: var(--green-tint); color: var(--green-700); display: flex; align-items: center; justify-content: center; font-size: 14px; margin-top: 1px; }
+  .spa-mini { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 26px; }
+  .spa-mini .mini-frame { aspect-ratio: 16 / 11; border-radius: var(--radius-m); }
+
+  /* ============ STEPS ============ */
+  .steps-block { background: var(--green-900); color: #eef4ef; }
+  .steps-block .eyebrow { color: var(--green-300); }
+  .steps-block .eyebrow::before { background: var(--green-300); }
+  .steps-block h2 { color: #fff; }
+  .steps-block .section-lead { color: #b7cabf; }
+  .steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; margin-top: 50px; }
+  .step { position: relative; padding: 30px 26px; border-radius: var(--radius-m); background: rgba(255,255,255,.05); border: 1px solid rgba(255,255,255,.10); }
+  .step .num { font-size: 15px; font-weight: 800; color: var(--green-300); margin-bottom: 18px; letter-spacing: .04em; }
+  .step h3 { color: #fff; font-size: 19px; margin-bottom: 10px; }
+  .step p { font-size: 14.5px; color: #aec3b7; }
+
+  /* ============ STATS BAND ============ */
+  .stats { background: var(--green-tint); }
+  .stats-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 30px; text-align: center; }
+  .stat .s-num { font-size: clamp(40px, 4vw, 56px); font-weight: 800; color: var(--green-700); letter-spacing: -.03em; }
+  .stat .s-label { font-size: 15.5px; color: var(--ink-soft); margin-top: 6px; }
+
+  /* ============ TESTIMONIAL ============ */
+  .quote-grid { display: grid; grid-template-columns: .9fr 1.1fr; gap: 56px; align-items: center; }
+  .quote-frame { aspect-ratio: 4 / 5; border-radius: var(--radius-l); }
+  .quote blockquote { font-size: clamp(22px, 2.4vw, 30px); font-weight: 600; line-height: 1.35; letter-spacing: -.01em; margin-bottom: 28px; }
+  .quote blockquote .mark { color: var(--green-500); }
+  .quote .q-author { display: flex; align-items: center; gap: 16px; }
+  .quote .q-ava { width: 56px; height: 56px; border-radius: 50%; background: var(--frame); border: 1px solid var(--frame-line); }
+  .quote .q-name { font-weight: 700; font-size: 16px; }
+  .quote .q-role { font-size: 14px; color: var(--muted); }
+
+  /* ============ FORM ============ */
+  .form-block { background: var(--cream); }
+  .form-wrap { display: grid; grid-template-columns: .95fr 1.05fr; gap: 60px; align-items: start; }
+  .form-aside h2 { font-size: clamp(30px, 3.2vw, 44px); margin-bottom: 20px; }
+  .form-aside p { font-size: 17px; color: var(--ink-soft); margin-bottom: 30px; max-width: 460px; }
+  .form-aside .fa-list { display: grid; gap: 16px; }
+  .form-aside .fa-item { display: flex; gap: 13px; align-items: center; font-size: 16px; font-weight: 600; }
+  .form-aside .fa-item .fc { width: 30px; height: 30px; border-radius: 50%; background: var(--green-tint-2); color: var(--green-700); display: flex; align-items: center; justify-content: center; flex: 0 0 auto; }
+  .form-card { background: #fff; border-radius: var(--radius-l); box-shadow: var(--shadow-m); padding: 42px; }
+  .form-card h3 { font-size: 24px; margin-bottom: 6px; }
+  .form-card .fc-sub { font-size: 15px; color: var(--muted); margin-bottom: 28px; }
+  .field { margin-bottom: 18px; }
+  .field label { display: block; font-size: 13.5px; font-weight: 700; color: var(--ink-soft); margin-bottom: 8px; }
+  .field input, .field select, .field textarea {
+    width: 100%; font-family: inherit; font-size: 16px; color: var(--ink);
+    padding: 14px 16px; border: 1.5px solid var(--line); border-radius: var(--radius-s);
+    background: #fcfcfa; transition: .18s;
+  }
+  .field input:focus, .field select:focus, .field textarea:focus { outline: none; border-color: var(--green-500); background: #fff; box-shadow: 0 0 0 4px var(--green-tint); }
+  .field textarea { resize: vertical; min-height: 92px; }
+  .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+  .consent { display: flex; gap: 11px; align-items: flex-start; margin: 6px 0 22px; }
+  .consent input { width: 18px; height: 18px; margin-top: 3px; flex: 0 0 auto; accent-color: var(--green-700); }
+  .consent label { font-size: 13px; color: var(--muted); line-height: 1.5; }
+  .form-card .btn-primary { width: 100%; }
+  .form-note { text-align: center; font-size: 13px; color: var(--muted); margin-top: 16px; }
+  .form-success { display: none; text-align: center; padding: 40px 10px; }
+  .form-success.show { display: block; }
+  .form-success .ok { width: 64px; height: 64px; border-radius: 50%; background: var(--green-tint); color: var(--green-700); display: flex; align-items: center; justify-content: center; margin: 0 auto 20px; }
+  .form-success h3 { font-size: 24px; margin-bottom: 10px; }
+  .form-success p { color: var(--ink-soft); }
+
+  /* ============ FAQ ============ */
+  .faq-list { display: grid; gap: 14px; max-width: 920px; margin: 0 auto; }
+  .faq-item { border: 1px solid var(--line); border-radius: var(--radius-m); background: #fff; overflow: hidden; }
+  .faq-q { width: 100%; text-align: left; background: none; border: 0; cursor: pointer; font-family: inherit; font-size: 18px; font-weight: 700; color: var(--ink); padding: 24px 28px; display: flex; align-items: center; justify-content: space-between; gap: 20px; }
+  .faq-q .sign { flex: 0 0 auto; width: 30px; height: 30px; border-radius: 50%; background: var(--green-tint); color: var(--green-700); display: flex; align-items: center; justify-content: center; font-size: 20px; transition: transform .25s; }
+  .faq-item.open .faq-q .sign { transform: rotate(45deg); }
+  .faq-a { max-height: 0; overflow: hidden; transition: max-height .3s ease; }
+  .faq-a p { padding: 0 28px 26px; font-size: 16px; color: var(--ink-soft); max-width: 760px; }
+
+  /* ============ FINAL CTA ============ */
+  .final-cta { background: var(--green-700); color: #fff; }
+  .final-inner { text-align: center; padding: 86px 0; }
+  .final-inner h2 { color: #fff; font-size: clamp(32px, 3.6vw, 50px); margin-bottom: 18px; }
+  .final-inner p { font-size: 19px; color: #cfe1d6; max-width: 600px; margin: 0 auto 34px; }
+
+  /* ============ FOOTER ============ */
+  footer { background: var(--green-900); color: #a9beb1; padding: 64px 0 34px; }
+  .foot-grid { display: grid; grid-template-columns: 1.4fr 1fr 1fr 1fr; gap: 40px; padding-bottom: 44px; border-bottom: 1px solid rgba(255,255,255,.10); }
+  .foot-grid .logo { color: #fff; margin-bottom: 16px; }
+  .foot-grid .logo small { color: #7e978a; }
+  .foot-col h4 { color: #fff; font-size: 15px; font-weight: 700; margin-bottom: 16px; letter-spacing: .02em; }
+  .foot-col a { display: block; font-size: 14.5px; color: #a9beb1; margin-bottom: 11px; transition: color .2s; }
+  .foot-col a:hover { color: #fff; }
+  .foot-about { font-size: 14.5px; color: #91a99b; max-width: 280px; }
+  .foot-bottom { display: flex; justify-content: space-between; align-items: center; gap: 20px; padding-top: 26px; font-size: 13.5px; color: #7e978a; flex-wrap: wrap; }
+
+  /* ============ RESPONSIVE ============ */
+  @media (max-width: 1100px) {
+    :root { --pad: 44px; }
+    .hero-inner, .about-grid, .spa-grid, .quote-grid, .form-wrap { grid-template-columns: 1fr; gap: 40px; }
+    .hero-visual { order: -1; }
+    .cards { grid-template-columns: repeat(2, 1fr); }
+    .steps { grid-template-columns: repeat(2, 1fr); }
+    .stats-grid { grid-template-columns: repeat(2, 1fr); gap: 40px 24px; }
+    .foot-grid { grid-template-columns: 1fr 1fr; }
+    .nav-links { display: none; }
+  }
+  @media (max-width: 640px) {
+    :root { --pad: 20px; }
+    section.block { padding: 60px 0; }
+    .nav-phone { display: none; }
+    .burger { display: flex; }
+    .nav-cta .btn { padding: 12px 20px; font-size: 14px; }
+    .cards, .grid-2, .stats-grid, .steps, .spa-mini, .foot-grid { grid-template-columns: 1fr; }
+    .hero-actions { flex-direction: column; }
+    .hero-actions .btn { width: 100%; }
+    .hero-badge { left: 0; }
+    .form-card { padding: 28px 22px; }
+    .strip-inner { justify-content: center; text-align: center; }
+  }
+
+  /* mobile drawer */
+  .drawer { display: none; }
+  .drawer.open { display: block; position: fixed; inset: 76px 0 0 0; background: #fff; z-index: 49; padding: 30px var(--pad); }
+  .drawer a { display: block; font-size: 20px; font-weight: 700; padding: 16px 0; border-bottom: 1px solid var(--line); }
+
+  /* ============ SCROLL REVEAL ============ */
+  .reveal {
+    opacity: 0; transform: translateY(34px);
+    transition: opacity .8s cubic-bezier(.22,.7,.2,1), transform .8s cubic-bezier(.22,.7,.2,1);
+    will-change: opacity, transform;
+  }
+  .reveal.in { opacity: 1; transform: none; }
+
+  /* ============ MARQUEE / БЕГУЩАЯ СТРОКА ============ */
+  .marquee { background: var(--green-700); color: #fff; overflow: hidden; padding: 20px 0; }
+  .marquee-track { display: flex; width: max-content; white-space: nowrap; animation: marquee-scroll 30s linear infinite; }
+  .marquee-group { display: flex; flex: 0 0 auto; }
+  .marquee:hover .marquee-track { animation-play-state: paused; }
+  .marquee-item { display: inline-flex; align-items: center; gap: 26px; font-size: 22px; font-weight: 800; letter-spacing: .03em; padding-right: 26px; }
+  .marquee-item .sep { width: 22px; height: 22px; color: var(--green-300); flex: 0 0 auto; }
+  .marquee--alt { background: var(--cream); color: var(--green-800); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+  .marquee--alt .marquee-track { animation-direction: reverse; animation-duration: 38s; }
+  .marquee--alt .marquee-item .sep { color: var(--green-500); }
+  @keyframes marquee-scroll { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+
+  /* ============ CURSOR TRAIL ============ */
+  #cursor-trail { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 9998; }
+  .cursor-ring {
+    position: fixed; top: 0; left: 0; width: 34px; height: 34px; border-radius: 50%;
+    border: 1.5px solid rgba(46,110,82,.55); pointer-events: none; z-index: 9999;
+    transform: translate(-50%, -50%); transition: width .2s, height .2s, border-color .2s, background .2s;
+    mix-blend-mode: multiply;
+  }
+  .cursor-ring.hot { width: 52px; height: 52px; background: rgba(143,191,166,.18); border-color: rgba(46,110,82,.8); }
+
+  @media (prefers-reduced-motion: reduce) {
+    .reveal { opacity: 1; transform: none; transition: none; }
+    .marquee-track { animation: none; }
+    #cursor-trail, .cursor-ring { display: none; }
+  }
+  @media (hover: none), (pointer: coarse) {
+    #cursor-trail, .cursor-ring { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<canvas id="cursor-trail"></canvas>
+<div class="cursor-ring" id="cursor-ring"></div>
+
+<!-- ===== HEADER ===== -->
+<header>
+  <div class="container nav">
+    <a href="#" class="logo">
+      <svg class="leaf" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/><path d="M2 21c0-3 1.85-5.36 5.08-6"/></svg>
+      <span>BIOLAGE<small>PROFESSIONAL</small></span>
+    </a>
+    <nav class="nav-links">
+      <a href="#about">О бренде</a>
+      <a href="#benefits">Преимущества</a>
+      <a href="#spa">Hair Spa</a>
+      <a href="#steps">Как начать</a>
+      <a href="#faq">Вопросы</a>
+    </nav>
+    <div class="nav-cta">
+      <span class="nav-phone">8 800 555-00-12</span>
+      <a href="#form" class="btn btn-primary">Оставить заявку</a>
+      <button class="burger" id="burger" aria-label="Меню"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+</header>
+
+<div class="drawer" id="drawer">
+  <a href="#about">О бренде</a>
+  <a href="#benefits">Преимущества</a>
+  <a href="#spa">Hair Spa</a>
+  <a href="#steps">Как начать</a>
+  <a href="#faq">Вопросы</a>
+  <a href="#form">Оставить заявку</a>
+</div>
+
+<!-- ===== HERO ===== -->
+<section class="hero">
+  <div class="container hero-inner">
+    <div class="hero-copy">
+      <span class="eyebrow">Сотрудничество с брендом</span>
+      <h1>Присоединяйся к бренду <span class="accent">Biolage Professional Hair&nbsp;Spa</span></h1>
+      <p class="lead">Премиальный botanical-уход для салонов: эксклюзивные продукты, обучение мастеров, маркетинговая поддержка и выгодные условия партнёрства.</p>
+      <div class="hero-actions">
+        <a href="#form" class="btn btn-primary">Стать партнёром <span class="arrow">→</span></a>
+        <a href="#benefits" class="btn btn-ghost">Почему Biolage</a>
+      </div>
+      <div class="hero-trust">
+        <div><div class="t-num">25+</div><div class="t-label">лет на мировом рынке</div></div>
+        <div><div class="t-num">60+</div><div class="t-label">стран присутствия бренда</div></div>
+        <div><div class="t-num">100%</div><div class="t-label">веган-формулы средств</div></div>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="frame hero-frame" data-label="SPA-мойка · фото ритуала Hair Spa">
+        <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+        <img src="images/hero-spa.jpg" alt="SPA-мойка Biolage Hair Spa" onerror="this.remove()" />
+      </div>
+      <div class="hero-badge">
+        <div class="bch"><svg viewBox="0 0 24 24" width="22" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 2 4 5v6c0 5 3.4 8.5 8 11 4.6-2.5 8-6 8-11V5l-8-3Z"/></svg></div>
+        <div><b>Salon Spa ритуал</b><span>в основе философии бренда</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== STRIP ===== -->
+<div class="strip">
+  <div class="container strip-inner">
+    <span class="strip-label">Часть семьи профессиональных брендов:</span>
+    <div class="strip-logos">
+      <span class="lg">BIOLAGE</span>
+      <span class="lg">MATRIX</span>
+      <span class="lg">L'ORÉAL PRO</span>
+      <span class="lg">KÉRASTASE</span>
+      <span class="lg">REDKEN</span>
+    </div>
+  </div>
+</div>
+
+<!-- ===== MARQUEE / БЕГУЩАЯ СТРОКА ===== -->
+<div class="marquee" id="marquee-1">
+  <div class="marquee-track">
+    <span class="marquee-item">Professional Hair Spa <svg class="sep" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/><path d="M2 21c0-3 1.85-5.36 5.08-6"/></svg> Botanical Care <svg class="sep" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/><path d="M2 21c0-3 1.85-5.36 5.08-6"/></svg> Vegan Formulas <svg class="sep" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/><path d="M2 21c0-3 1.85-5.36 5.08-6"/></svg> Salon Ritual <svg class="sep" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/><path d="M2 21c0-3 1.85-5.36 5.08-6"/></svg> </span>
+  </div>
+</div>
+
+<!-- ===== ABOUT ===== -->
+<section class="block" id="about">
+  <div class="container about-grid">
+    <div class="frame about-frame" data-label="Имидж бренда · botanical-эстетика">
+      <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+      <img src="images/about-brand.jpg" alt="Имидж бренда Biolage" onerror="this.remove()" />
+    </div>
+    <div>
+      <span class="eyebrow">О бренде</span>
+      <h2 class="section-title">Профессиональный уход, вдохновлённый природой</h2>
+      <p class="section-lead" style="margin-bottom:30px">Biolage сочетает силу растительных компонентов и научный подход. Каждая линейка — это салонный ритуал, который мастер легко превращает в дополнительную услугу и стабильную выручку.</p>
+      <div class="value-list">
+        <div class="value-item">
+          <div class="vi-ico"><svg viewBox="0 0 24 24" width="24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/><path d="M2 21c0-3 1.85-5.36 5.08-6"/></svg></div>
+          <div><h3>Натуральные формулы</h3><p>Веган-составы на основе растительных ингредиентов без лишней химии.</p></div>
+        </div>
+        <div class="value-item">
+          <div class="vi-ico"><svg viewBox="0 0 24 24" width="24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M20 7 9 18l-5-5"/></svg></div>
+          <div><h3>Доказанная эффективность</h3><p>Результат, который виден после первого применения в кресле мастера.</p></div>
+        </div>
+        <div class="value-item">
+          <div class="vi-ico"><svg viewBox="0 0 24 24" width="24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 2v20M2 12h20"/></svg></div>
+          <div><h3>Высокая маржинальность</h3><p>Профессиональная линейка с устойчивым спросом и повторными покупками.</p></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== BENEFITS ===== -->
+<section class="block benefits" id="benefits">
+  <div class="container">
+    <div class="section-head">
+      <div class="left">
+        <span class="eyebrow">Ценность сотрудничества</span>
+        <h2 class="section-title">Что вы получаете как партнёр</h2>
+        <p class="section-lead">Мы заинтересованы в росте вашего салона так же, как в собственном. Поэтому даём не просто продукт, а целую систему поддержки.</p>
+      </div>
+      <a href="#form" class="btn btn-primary">Получить условия <span class="arrow">→</span></a>
+    </div>
+    <div class="cards">
+      <div class="card">
+        <div class="c-ico"><svg viewBox="0 0 24 24" width="26" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M20 7H4a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2Z"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg></div>
+        <h3>Выгодные условия</h3>
+        <p>Прямые цены от производителя, гибкая система скидок и бонусов за объём закупки.</p>
+      </div>
+      <div class="card">
+        <div class="c-ico"><svg viewBox="0 0 24 24" width="26" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg></div>
+        <h3>Обучение мастеров</h3>
+        <p>Очные и онлайн-тренинги от ведущих экспертов бренда, сертификаты и мастер-классы.</p>
+      </div>
+      <div class="card">
+        <div class="c-ico"><svg viewBox="0 0 24 24" width="26" fill="none" stroke="currentColor" stroke-width="1.7"><path d="m3 11 18-5v12L3 14v-3Z"/><path d="M11.6 16.8a3 3 0 1 1-5.8-1.6"/></svg></div>
+        <h3>Маркетинг и POS</h3>
+        <p>Рекламные материалы, оформление зоны продаж, digital-поддержка и совместные акции.</p>
+      </div>
+      <div class="card">
+        <div class="c-ico"><svg viewBox="0 0 24 24" width="26" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 2 4 5v6c0 5 3.4 8.5 8 11 4.6-2.5 8-6 8-11V5l-8-3Z"/></svg></div>
+        <h3>Эксклюзивные продукты</h3>
+        <p>Доступ к салонным линейкам Hair Spa и новинкам, недоступным в рознице.</p>
+      </div>
+      <div class="card">
+        <div class="c-ico"><svg viewBox="0 0 24 24" width="26" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg></div>
+        <h3>Быстрые поставки</h3>
+        <p>Логистика по всей России, наличие на складах и персональный менеджер.</p>
+      </div>
+      <div class="card">
+        <div class="c-ico"><svg viewBox="0 0 24 24" width="26" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/></svg></div>
+        <h3>Личный куратор</h3>
+        <p>Сопровождение на каждом этапе — от первого заказа до развития продаж.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== HAIR SPA FEATURE ===== -->
+<section class="block" id="spa">
+  <div class="container spa-grid">
+    <div>
+      <div class="frame spa-frame" data-label="Hair Spa · продуктовая линейка">
+        <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+        <img src="images/spa-products.jpg" alt="Линейка Biolage Hair Spa" onerror="this.remove()" />
+      </div>
+      <div class="spa-mini">
+        <div class="frame mini-frame" data-label="Ритуал мойки"><img src="images/spa-mini-1.jpg" alt="Ритуал мойки" onerror="this.remove()" /></div>
+        <div class="frame mini-frame" data-label="Текстура средства"><img src="images/spa-mini-2.jpg" alt="Текстура средства" onerror="this.remove()" /></div>
+      </div>
+    </div>
+    <div>
+      <span class="eyebrow">Флагманская линейка</span>
+      <h2 class="section-title">Professional Hair Spa — салонный ритуал заботы</h2>
+      <p class="section-lead">Целостный SPA-уход за волосами и кожей головы: глубокое очищение, питание и расслабляющий массаж. Превратите обычную мойку в премиальную услугу.</p>
+      <ul class="spa-points">
+        <li><span class="chk">✓</span> Дополнительная услуга с высоким чеком и быстрой окупаемостью</li>
+        <li><span class="chk">✓</span> Wow-эффект для клиента и рост лояльности к салону</li>
+        <li><span class="chk">✓</span> Готовый сценарий ритуала и обучение технике мастеров</li>
+        <li><span class="chk">✓</span> Продукты для домашнего ухода — допродажи на полке</li>
+      </ul>
+      <a href="#form" class="btn btn-primary">Запросить прайс Hair Spa <span class="arrow">→</span></a>
+    </div>
+  </div>
+</section>
+
+<!-- ===== STEPS ===== -->
+<section class="block steps-block" id="steps">
+  <div class="container">
+    <div class="section-head">
+      <div class="left">
+        <span class="eyebrow">Как начать</span>
+        <h2 class="section-title">Стать партнёром — 4 простых шага</h2>
+        <p class="section-lead">От заявки до первой поставки — несколько дней. Мы берём на себя всю организационную часть.</p>
+      </div>
+    </div>
+    <div class="steps">
+      <div class="step"><div class="num">ШАГ 01</div><h3>Заявка</h3><p>Оставьте форму на сайте — менеджер свяжется с вами в течение рабочего дня.</p></div>
+      <div class="step"><div class="num">ШАГ 02</div><h3>Условия</h3><p>Подбираем индивидуальные условия и ассортимент под формат вашего салона.</p></div>
+      <div class="step"><div class="num">ШАГ 03</div><h3>Договор</h3><p>Заключаем партнёрский договор и оформляем первый заказ с поддержкой куратора.</p></div>
+      <div class="step"><div class="num">ШАГ 04</div><h3>Старт</h3><p>Поставка, обучение мастеров и запуск продаж в вашем салоне.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== STATS ===== -->
+<section class="block stats">
+  <div class="container stats-grid">
+    <div class="stat"><div class="s-num">1500+</div><div class="s-label">салонов-партнёров в России</div></div>
+    <div class="stat"><div class="s-num">х2,3</div><div class="s-label">средний рост чека на уход</div></div>
+    <div class="stat"><div class="s-num">48 ч</div><div class="s-label">срок отгрузки заказа</div></div>
+    <div class="stat"><div class="s-num">4.9</div><div class="s-label">оценка партнёров из 5</div></div>
+  </div>
+</section>
+
+<!-- ===== TESTIMONIAL ===== -->
+<section class="block">
+  <div class="container quote-grid">
+    <div class="frame quote-frame" data-label="Фото партнёра · салон">
+      <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+      <img src="images/testimonial.jpg" alt="Партнёр Biolage" onerror="this.remove()" />
+    </div>
+    <div class="quote">
+      <span class="eyebrow">Отзыв партнёра</span>
+      <blockquote><span class="mark">«</span>С Biolage Hair Spa мы добавили новую услугу и за полгода увеличили выручку на уходе почти вдвое. Клиенты возвращаются именно за ритуалом.<span class="mark">»</span></blockquote>
+      <div class="q-author">
+        <div class="q-ava"></div>
+        <div><div class="q-name">Анна Светлова</div><div class="q-role">Владелица сети салонов, Москва</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== FORM ===== -->
+<section class="block form-block" id="form">
+  <div class="container form-wrap">
+    <div class="form-aside">
+      <span class="eyebrow">Заявка на сотрудничество</span>
+      <h2>Начните партнёрство с Biolage уже сегодня</h2>
+      <p>Оставьте заявку — менеджер расскажет об условиях, поможет подобрать ассортимент и оформит договор.</p>
+      <div class="fa-list">
+        <div class="fa-item"><span class="fc">✓</span> Ответим в течение 1 рабочего дня</div>
+        <div class="fa-item"><span class="fc">✓</span> Индивидуальные условия для вашего салона</div>
+        <div class="fa-item"><span class="fc">✓</span> Бесплатная консультация эксперта бренда</div>
+        <div class="fa-item"><span class="fc">✓</span> Без обязательств на этапе заявки</div>
+      </div>
+    </div>
+
+    <div class="form-card">
+      <form id="leadForm">
+        <h3>Оставить заявку</h3>
+        <p class="fc-sub">Поля, отмеченные *, обязательны для заполнения.</p>
+        <div class="grid-2">
+          <div class="field"><label>Имя *</label><input type="text" name="name" placeholder="Как к вам обращаться" required /></div>
+          <div class="field"><label>Город *</label><input type="text" name="city" placeholder="Город салона" required /></div>
+        </div>
+        <div class="grid-2">
+          <div class="field"><label>Телефон *</label><input type="tel" name="phone" placeholder="+7 (___) ___-__-__" required /></div>
+          <div class="field"><label>E-mail</label><input type="email" name="email" placeholder="mail@example.com" /></div>
+        </div>
+        <div class="field">
+          <label>Формат бизнеса</label>
+          <select name="type">
+            <option value="">Выберите вариант</option>
+            <option>Салон красоты</option>
+            <option>Сеть салонов</option>
+            <option>Барбершоп</option>
+            <option>Частный мастер</option>
+            <option>Магазин / дистрибуция</option>
+          </select>
+        </div>
+        <div class="field"><label>Комментарий</label><textarea name="comment" placeholder="Расскажите о вашем салоне или задайте вопрос"></textarea></div>
+        <div class="consent">
+          <input type="checkbox" id="agree" required />
+          <label for="agree">Я согласен(а) на обработку персональных данных и принимаю условия политики конфиденциальности.</label>
+        </div>
+        <button type="submit" class="btn btn-primary">Отправить заявку <span class="arrow">→</span></button>
+        <p class="form-note">Нажимая кнопку, вы соглашаетесь с условиями обработки данных.</p>
+      </form>
+      <div class="form-success" id="formSuccess">
+        <div class="ok"><svg viewBox="0 0 24 24" width="32" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 7 9 18l-5-5"/></svg></div>
+        <h3>Заявка отправлена!</h3>
+        <p>Спасибо за интерес к бренду Biolage. Наш менеджер свяжется с вами в течение рабочего дня.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== FAQ ===== -->
+<section class="block" id="faq">
+  <div class="container">
+    <div class="section-head" style="justify-content:center;text-align:center">
+      <div class="left" style="max-width:100%">
+        <span class="eyebrow" style="justify-content:center">Частые вопросы</span>
+        <h2 class="section-title">Отвечаем на главные вопросы</h2>
+      </div>
+    </div>
+    <div class="faq-list">
+      <div class="faq-item">
+        <button class="faq-q">Какой минимальный объём первого заказа? <span class="sign">+</span></button>
+        <div class="faq-a"><p>Минимальный заказ зависит от формата вашего бизнеса. На этапе заявки менеджер подберёт оптимальный стартовый набор под ваш салон и проходимость.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q">Нужно ли проходить обучение, чтобы работать с линейками? <span class="sign">+</span></button>
+        <div class="faq-a"><p>Обучение бесплатное и входит в партнёрскую поддержку. Мы проводим тренинги по технике Hair Spa и продуктам — очно и онлайн, с выдачей сертификатов.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q">Как быстро происходит поставка? <span class="sign">+</span></button>
+        <div class="faq-a"><p>Большинство позиций есть на складе, отгрузка занимает до 48 часов. Доставка осуществляется по всей России через надёжных логистических партнёров.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q">Получу ли я рекламные материалы для салона? <span class="sign">+</span></button>
+        <div class="faq-a"><p>Да. Партнёры получают POS-материалы, оформление зоны продаж, digital-контент для соцсетей и возможность участвовать в совместных акциях бренда.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== MARQUEE ALT ===== -->
+<div class="marquee marquee--alt" id="marquee-2">
+  <div class="marquee-track">
+    <span class="marquee-item">Обучение мастеров <svg class="sep" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v20M2 12h20"/></svg> Выгодные условия <svg class="sep" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v20M2 12h20"/></svg> Маркетинг и POS <svg class="sep" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v20M2 12h20"/></svg> Личный куратор <svg class="sep" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v20M2 12h20"/></svg> Быстрые поставки <svg class="sep" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v20M2 12h20"/></svg> </span>
+  </div>
+</div>
+
+<!-- ===== FINAL CTA ===== -->
+<section class="final-cta">
+  <div class="container final-inner">
+    <h2>Готовы расти вместе с Biolage?</h2>
+    <p>Присоединяйтесь к семье профессиональных салонов и предложите клиентам ритуал Hair Spa.</p>
+    <a href="#form" class="btn btn-light">Оставить заявку <span class="arrow">→</span></a>
+  </div>
+</section>
+
+<!-- ===== FOOTER ===== -->
+<footer>
+  <div class="container">
+    <div class="foot-grid">
+      <div>
+        <div class="logo"><svg class="leaf" viewBox="0 0 24 24" fill="none" stroke="#8fbfa6" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/><path d="M2 21c0-3 1.85-5.36 5.08-6"/></svg><span style="color:#fff">BIOLAGE<small>PROFESSIONAL</small></span></div>
+        <p class="foot-about">Профессиональный botanical-уход для волос. Сотрудничество с салонами красоты по всей России.</p>
+      </div>
+      <div class="foot-col">
+        <h4>Навигация</h4>
+        <a href="#about">О бренде</a>
+        <a href="#benefits">Преимущества</a>
+        <a href="#spa">Hair Spa</a>
+        <a href="#steps">Как начать</a>
+      </div>
+      <div class="foot-col">
+        <h4>Партнёрам</h4>
+        <a href="#form">Оставить заявку</a>
+        <a href="#faq">Вопросы и ответы</a>
+        <a href="#benefits">Условия</a>
+        <a href="#steps">Обучение</a>
+      </div>
+      <div class="foot-col">
+        <h4>Контакты</h4>
+        <a href="tel:88005550012">8 800 555-00-12</a>
+        <a href="mailto:partner@biolage.ru">partner@biolage.ru</a>
+        <a href="#">Telegram</a>
+        <a href="#">ВКонтакте</a>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 Biolage Professional. Все права защищены.</span>
+      <span>Политика конфиденциальности · Договор оферты</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // mobile drawer
+  var burger = document.getElementById('burger');
+  var drawer = document.getElementById('drawer');
+  burger.addEventListener('click', function () {
+    drawer.classList.toggle('open');
+    burger.classList.toggle('active');
+  });
+  drawer.querySelectorAll('a').forEach(function (a) {
+    a.addEventListener('click', function () { drawer.classList.remove('open'); });
+  });
+
+  // FAQ accordion
+  document.querySelectorAll('.faq-q').forEach(function (q) {
+    q.addEventListener('click', function () {
+      var item = q.parentElement;
+      var a = item.querySelector('.faq-a');
+      var isOpen = item.classList.contains('open');
+      document.querySelectorAll('.faq-item').forEach(function (i) {
+        i.classList.remove('open');
+        i.querySelector('.faq-a').style.maxHeight = null;
+      });
+      if (!isOpen) {
+        item.classList.add('open');
+        a.style.maxHeight = a.scrollHeight + 'px';
+      }
+    });
+  });
+
+  // form submit
+  document.getElementById('leadForm').addEventListener('submit', function (e) {
+    e.preventDefault();
+    this.style.display = 'none';
+    document.getElementById('formSuccess').classList.add('show');
+  });
+
+  var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // ===== БЕГУЩАЯ СТРОКА: заполняем минимум на ширину экрана, потом дублируем =====
+  function buildMarquee(track) {
+    var original = track.innerHTML;
+    var group = document.createElement('div');
+    group.className = 'marquee-group';
+    group.innerHTML = original;
+    track.innerHTML = '';
+    track.appendChild(group);
+    // повторяем содержимое, пока одна «группа» не станет шире экрана
+    var guard = 0;
+    while (group.offsetWidth < window.innerWidth && guard < 40) {
+      group.innerHTML += original;
+      guard++;
+    }
+    // вторая идентичная группа — для бесшовной прокрутки (-50%)
+    track.appendChild(group.cloneNode(true));
+  }
+  document.querySelectorAll('.marquee-track').forEach(buildMarquee);
+
+  // пересобираем при изменении ширины окна
+  var marqResizeTimer;
+  window.addEventListener('resize', function () {
+    clearTimeout(marqResizeTimer);
+    marqResizeTimer = setTimeout(function () {
+      document.querySelectorAll('.marquee-track').forEach(function (track) {
+        track.innerHTML = track.querySelector('.marquee-group').innerHTML;
+        buildMarquee(track);
+      });
+    }, 200);
+  });
+
+  // ===== ПОЯВЛЕНИЕ БЛОКОВ ПРИ СКРОЛЛЕ =====
+  if (!reduceMotion) {
+    var revealTargets = [];
+    // одиночные элементы
+    document.querySelectorAll('.section-head, .hero-copy, .hero-visual, .about-frame, .about-grid > div:last-child, .spa-grid > div, .quote-frame, .quote, .form-aside, .form-card, .final-inner, .stats-grid')
+      .forEach(function (el) { revealTargets.push(el); });
+    // группы со ступенчатой задержкой
+    [['.cards', '.card'], ['.steps', '.step'], ['.value-list', '.value-item'], ['.faq-list', '.faq-item']]
+      .forEach(function (pair) {
+        document.querySelectorAll(pair[0]).forEach(function (group) {
+          group.querySelectorAll(pair[1]).forEach(function (el, i) {
+            el.style.transitionDelay = (i * 90) + 'ms';
+            revealTargets.push(el);
+          });
+        });
+      });
+
+    revealTargets.forEach(function (el) { el.classList.add('reveal'); });
+
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('in');
+          io.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -8% 0px' });
+
+    revealTargets.forEach(function (el) { io.observe(el); });
+  }
+
+  // ===== ТРЕК ЗА КУРСОРОМ =====
+  var fine = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+  if (fine && !reduceMotion) {
+    var canvas = document.getElementById('cursor-trail');
+    var ctx = canvas.getContext('2d');
+    var ring = document.getElementById('cursor-ring');
+    var dpr = Math.min(window.devicePixelRatio || 1, 2);
+
+    function resize() {
+      canvas.width = window.innerWidth * dpr;
+      canvas.height = window.innerHeight * dpr;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+    resize();
+    window.addEventListener('resize', resize);
+
+    var colors = ['#2e6e52', '#3d8765', '#8fbfa6', '#235943'];
+    var particles = [];
+    var mx = -100, my = -100, rx = -100, ry = -100, moved = false;
+
+    window.addEventListener('mousemove', function (e) {
+      mx = e.clientX; my = e.clientY; moved = true;
+      var n = 2;
+      for (var i = 0; i < n; i++) {
+        particles.push({
+          x: mx, y: my,
+          r: Math.random() * 5 + 3,
+          vx: (Math.random() - 0.5) * 1.1,
+          vy: (Math.random() - 0.5) * 1.1 - 0.35,
+          life: 1,
+          rot: Math.random() * Math.PI,
+          c: colors[(Math.random() * colors.length) | 0]
+        });
+      }
+      if (particles.length > 240) particles.splice(0, particles.length - 240);
+    });
+
+    // увеличиваем кольцо над кликабельными элементами
+    document.querySelectorAll('a, button, input, select, textarea, .card').forEach(function (el) {
+      el.addEventListener('mouseenter', function () { ring.classList.add('hot'); });
+      el.addEventListener('mouseleave', function () { ring.classList.remove('hot'); });
+    });
+
+    function leaf(p) {
+      ctx.save();
+      ctx.translate(p.x, p.y);
+      ctx.rotate(p.rot);
+      ctx.globalAlpha = Math.max(p.life, 0) * 0.55;
+      ctx.fillStyle = p.c;
+      ctx.beginPath();
+      ctx.ellipse(0, 0, p.r, p.r * 0.6, 0, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.restore();
+    }
+
+    function frame() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      for (var i = particles.length - 1; i >= 0; i--) {
+        var p = particles[i];
+        p.x += p.vx; p.y += p.vy; p.vy += 0.012;
+        p.life -= 0.022; p.r *= 0.985; p.rot += 0.04;
+        if (p.life <= 0) { particles.splice(i, 1); continue; }
+        leaf(p);
+      }
+      ctx.globalAlpha = 1;
+      // плавно догоняющее кольцо
+      if (moved) {
+        rx += (mx - rx) * 0.18; ry += (my - ry) * 0.18;
+        ring.style.transform = 'translate(' + rx + 'px,' + ry + 'px) translate(-50%,-50%)';
+      }
+      requestAnimationFrame(frame);
+    }
+    frame();
+  }
+</script>
+</body>
+</html>
